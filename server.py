@@ -77,7 +77,7 @@ def read_photo(file: UploadFile = File(...)):
     started = perf_counter()
     try:
         # With the next text, the Walmart ticket missed price
-        text = pytesseract.image_to_string(photo, lang="eng", timeout=15)
+        text = pytesseract.image_to_string(photo, lang="eng", config="--psm 6", timeout=15)
         # With the next text, the ticket is read complete
         # text = pytesseract.image_to_string(photo, lang="eng", config="--psm 6", timeout=15)
     except pytesseract.TesseractNotFoundError:

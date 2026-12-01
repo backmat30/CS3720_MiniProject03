@@ -67,7 +67,7 @@ def read_photo(file: UploadFile = File(...)):
             # Some phone photos store their orientation in EXIF metadata.
             photo = ImageOps.exif_transpose(image)
             photo.thumbnail((1200, 1200), Image.Resampling.LANCZOS)
-            photo = photo.convert("RGB")
+            photo = ImageOps.autocontrast(photo.convert("L"))
             # photo = ImageOps.autocontrast(photo.convert("L"))
             print(f"Tesseract input: {photo.width}x{photo.height}", flush=True)
             
